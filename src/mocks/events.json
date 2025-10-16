@@ -1,0 +1,55 @@
+[
+  {
+    "id": "evt-technoverse",
+    "title": "Technoverse - Hackathon",
+    "description": "Join us for an exciting 24-hour hackathon where innovation meets technology. Build cutting-edge solutions, compete with the best minds, and win amazing prizes. This is your chance to showcase your coding skills and creativity!",
+    "venue": "Tech Park, Block A",
+    "startTime": "2025-10-16T08:00:00.000Z",
+    "endTime": "2025-10-17T08:00:00.000Z",
+    "capacity": 50,
+    "seatsTaken": 12,
+    "status": "published",
+    "coverUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+    "posterUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800",
+    "eventType": "team",
+    "teamSize": 4,
+    "registrationFee": 500,
+    "prize": "₹50,000 Cash Prize + Certificates + Goodies"
+  },
+  {
+    "id": "evt-1",
+    "title": "Intercollege Hackathon",
+    "description": "24-hour coding marathon to build innovative solutions.",
+    "venue": "Main Auditorium",
+    "startTime": "2025-10-10T09:00:00.000Z",
+    "endTime": "2025-10-11T09:00:00.000Z",
+    "capacity": 200,
+    "seatsTaken": 150,
+    "status": "published",
+    "coverUrl": "https://images.unsplash.com/photo-1542831371-d531d36971e6"
+  },
+  {
+    "id": "evt-2",
+    "title": "Guest Lecture: AI Ethics",
+    "description": "A talk on the ethical implications of AI in society.",
+    "venue": "Lecture Hall B",
+    "startTime": "2025-11-05T13:00:00.000Z",
+    "endTime": "2025-11-05T15:00:00.000Z",
+    "capacity": 120,
+    "seatsTaken": 10,
+    "status": "published",
+    "coverUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df"
+  },
+  {
+    "id": "evt-3",
+    "title": "Campus Art Fest (Draft)",
+    "description": "Student art exhibition and live performances.",
+    "venue": "Open Ground",
+    "startTime": "2025-12-01T10:00:00.000Z",
+    "endTime": "2025-12-01T20:00:00.000Z",
+    "capacity": 500,
+    "seatsTaken": 0,
+    "status": "draft",
+    "coverUrl": "https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1"
+  }
+]
