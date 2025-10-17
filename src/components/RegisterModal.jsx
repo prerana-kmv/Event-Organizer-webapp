@@ -2,14 +2,14 @@ import React, { useState } from 'react'
 import { validateName, validateEmail, validatePhone, validateStudentId } from '../utils/validators'
 import { mockApi } from '../services/mockApi'
 
-export default function RegisterModal({ open, onClose, eventId }: { open: boolean; onClose: () => void; eventId?: string }) {
+export default function RegisterModal({ open, onClose, eventId }) {
   const [step, setStep] = useState(1)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [studentId, setStudentId] = useState('')
   const [loading, setLoading] = useState(false)
-  const [successRef, setSuccessRef] = useState<string | null>(null)
+  const [successRef, setSuccessRef] = useState(null)
 
   async function submit() {
     if (!eventId) return

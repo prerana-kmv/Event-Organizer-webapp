@@ -1,8 +1,6 @@
 import React from 'react'
 
-type ModalProps = { open: boolean; onClose: () => void; children: React.ReactNode }
-
-export default function Modal({ open, onClose, children }: ModalProps) {
+export default function Modal({ open, onClose, children }) {
   if (!open) return null
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">

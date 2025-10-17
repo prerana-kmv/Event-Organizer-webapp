@@ -1,8 +1,6 @@
 import React from 'react'
 
-type Tab = { key: string; label: string }
-
-export default function Tabs({ tabs, active, onChange }: { tabs: Tab[]; active: string; onChange: (key: string) => void }) {
+export default function Tabs({ tabs, active, onChange }) {
   return (
     <div className="flex items-center gap-2 bg-white/5 rounded-lg p-1">
       {tabs.map((t) => (

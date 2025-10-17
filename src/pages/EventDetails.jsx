@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react'
 import { useEventsContext } from '../state/EventsContext'
-import { Event } from '../types'
 import { ArrowLeft, Calendar, MapPin, Users, IndianRupee, Trophy, Clock } from 'lucide-react'
 import dayjs from 'dayjs'
 import Button from '../components/Button'
@@ -8,14 +7,9 @@ import Badge from '../components/Badge'
 import EnhancedRegisterModal from '../components/EnhancedRegisterModal'
 import { useModal } from '../hooks/useModal'
 
-type Props = {
-  eventId: string
-  onBack: () => void
-}
-
-export default function EventDetails({ eventId, onBack }: Props) {
+export default function EventDetails({ eventId, onBack }) {
   const { events } = useEventsContext()
-  const [event, setEvent] = useState<Event | null>(null)
+  const [event, setEvent] = useState(null)
   const registerModal = useModal()
 
   useEffect(() => {

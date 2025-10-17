@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react'
-import { Event } from '../types'
 import { mockApi } from '../services/mockApi'
 import Button from './Button'
 import Drawer from './Drawer'
 
-type Props = { open: boolean; onClose: () => void; event?: Event; onSuccess?: () => void }
-
-export default function EditEventDrawer({ open, onClose, event, onSuccess }: Props) {
+export default function EditEventDrawer({ open, onClose, event, onSuccess }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [venue, setVenue] = useState('')

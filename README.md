@@ -1,4 +1,4 @@
-# Event Organizer Dashboard (Vite + React + TypeScript)
+# Event Organizer Dashboard (Vite + React)
 
 A modern, visually striking single-dashboard React app for college events with two modes:
 
@@ -13,7 +13,7 @@ A modern, visually striking single-dashboard React app for college events with t
 - **Two-step registration flow** with validation (name, college email, 10-digit phone, student ID)
 - **Organizer Panel**: Create/edit events, publish/unpublish toggle, delete drafts, view registrations (placeholder)
 - **Mock services layer**: localStorage + setTimeout latency (swappable for real MongoDB API)
-- **TypeScript + Tailwind CSS + Headless UI + Lucide icons + dayjs**
+- **JavaScript (JSX) + Tailwind CSS + Headless UI + Lucide icons + dayjs**
 - **Unit tests** with Vitest + React Testing Library
 
 ## Quick Start

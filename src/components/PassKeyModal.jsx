@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useOrganizerMode } from '../hooks/useOrganizerMode'
 
-export default function PassKeyModal({ open, onClose, onSuccess }: { open: boolean; onClose: () => void; onSuccess?: () => void }) {
+export default function PassKeyModal({ open, onClose, onSuccess }: { open; onClose() => void; onSuccess?() => void }) {
   const [key, setKey] = useState('')
   const [error, setError] = useState<string | null>(null)
   const { unlock } = useOrganizerMode()

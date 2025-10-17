@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+﻿import React, { useState } from 'react'
 import { Event } from '../types'
 import { mockApi } from '../services/mockApi'
 import { validateName, validateEmail } from '../utils/validators'
@@ -129,7 +129,7 @@ export default function EnhancedRegisterModal({ open, onClose, event }: Props) {
         <div className="space-y-4">
           <h3 className="text-2xl font-bold">Register for {event.title}</h3>
           <p className="text-sm text-slate-400">
-            {isTeamEvent ? `Team event (${teamSize} members)` : 'Individual event'} • Fee: ₹
+            {isTeamEvent ? `Team event (${teamSize} members)` : 'Individual event'} ΓÇó Fee: Γé╣
             {event.registrationFee || 0}
           </p>
 

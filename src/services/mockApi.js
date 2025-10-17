@@ -1,31 +1,24 @@
 import eventsSeed from '../mocks/events.json'
-import { Event as EventType, Registration, OrganizerSession, Organizer } from '../types'
 
 const STORAGE_KEY = 'eo_events_v1'
 const REG_KEY = 'eo_regs_v1'
 const ORG_KEY = 'eo_org_v1'
 const ORGANIZERS_KEY = 'eo_organizers_v1'
 
-interface AuthResponse {
-  success: boolean
-  message: string
-  organizerId?: string
-}
-
-function loadEvents(): EventType[] {
+function loadEvents() {
   const raw = localStorage.getItem(STORAGE_KEY)
   if (!raw) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(eventsSeed))
-    return (eventsSeed as unknown) as EventType[]
+    return eventsSeed
   }
-  return JSON.parse(raw) as EventType[]
+  return JSON.parse(raw)
 }
 
-function saveEvents(evts: EventType[]) {
+function saveEvents(evts) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(evts))
 }
 
-function delay<T>(res: T, ms = 400): Promise<T> {
+function delay(res, ms = 400) {
   return new Promise((resolve) => setTimeout(() => resolve(res), ms))
 }
 
@@ -33,10 +26,10 @@ export const mockApi = {
   async getEvents() {
     return delay(loadEvents())
   },
-  async createEvent(input: Partial<EventType>) {
+  async createEvent(input) {
     const evts = loadEvents()
     const id = 'evt-' + Date.now()
-    const ev: EventType = {
+    const ev = {
       id,
       title: input.title || 'Untitled',
       description: input.description || '',
@@ -46,13 +39,14 @@ export const mockApi = {
       capacity: input.capacity || 1,
       seatsTaken: input.seatsTaken || 0,
       status: input.status || 'draft',
-      coverUrl: input.coverUrl || undefined
+      coverUrl: input.coverUrl || undefined,
+      organizerId: input.organizerId || undefined
     }
     evts.push(ev)
     saveEvents(evts)
     return delay(ev)
   },
-  async updateEvent(id: string, input: Partial<EventType>) {
+  async updateEvent(id, input) {
     const evts = loadEvents()
     const idx = evts.findIndex((e) => e.id === id)
     if (idx === -1) throw new Error('Not found')
@@ -60,7 +54,7 @@ export const mockApi = {
     saveEvents(evts)
     return delay(evts[idx])
   },
-  async publishEvent(id: string, publish: boolean) {
+  async publishEvent(id, publish) {
     const evts = loadEvents()
     const idx = evts.findIndex((e) => e.id === id)
     if (idx === -1) throw new Error('Not found')
@@ -68,7 +62,7 @@ export const mockApi = {
     saveEvents(evts)
     return delay(evts[idx])
   },
-  async deleteEvent(id: string) {
+  async deleteEvent(id) {
     const evts = loadEvents()
     const idx = evts.findIndex((e) => e.id === id)
     if (idx === -1) throw new Error('Not found')
@@ -77,10 +71,10 @@ export const mockApi = {
     saveEvents(evts)
     return delay(true)
   },
-  async registerForEvent(eventId: string, payload: Omit<Registration, 'id' | 'createdAt'>) {
+  async registerForEvent(eventId, payload) {
     const regsRaw = localStorage.getItem(REG_KEY)
-    const regs: Registration[] = regsRaw ? JSON.parse(regsRaw) : []
-    const reg: Registration = {
+    const regs = regsRaw ? JSON.parse(regsRaw) : []
+    const reg = {
       id: 'reg-' + Date.now(),
       eventId,
       name: payload.name,
@@ -106,16 +100,16 @@ export const mockApi = {
     return delay(reg)
   },
   
-  async signupOrganizer(name: string, email: string, password: string): Promise<AuthResponse> {
+  async signupOrganizer(name, email, password) {
     const organizersRaw = localStorage.getItem(ORGANIZERS_KEY)
-    const organizers: Organizer[] = organizersRaw ? JSON.parse(organizersRaw) : []
+    const organizers = organizersRaw ? JSON.parse(organizersRaw) : []
     
     // Check if email already exists
     if (organizers.find((o) => o.email === email)) {
       return delay({ success: false, message: 'Email already registered' }, 400)
     }
     
-    const newOrganizer: Organizer = {
+    const newOrganizer = {
       id: 'org-' + Date.now(),
       name,
       email,
@@ -127,7 +121,7 @@ export const mockApi = {
     localStorage.setItem(ORGANIZERS_KEY, JSON.stringify(organizers))
     
     // Set session
-    const sess: OrganizerSession = {
+    const sess = {
       active: true,
       issuedAt: new Date().toISOString(),
       organizerId: newOrganizer.id,
@@ -138,9 +132,9 @@ export const mockApi = {
     return delay({ success: true, organizerId: newOrganizer.id, message: 'Account created successfully' }, 600)
   },
   
-  async loginOrganizer(email: string, password: string): Promise<AuthResponse> {
+  async loginOrganizer(email, password) {
     const organizersRaw = localStorage.getItem(ORGANIZERS_KEY)
-    const organizers: Organizer[] = organizersRaw ? JSON.parse(organizersRaw) : []
+    const organizers = organizersRaw ? JSON.parse(organizersRaw) : []
     
     const organizer = organizers.find((o) => o.email === email && o.password === password)
     
@@ -149,7 +143,7 @@ export const mockApi = {
     }
     
     // Set session
-    const sess: OrganizerSession = {
+    const sess = {
       active: true,
       issuedAt: new Date().toISOString(),
       organizerId: organizer.id,
@@ -162,8 +156,8 @@ export const mockApi = {
   
   async getOrganizerSession() {
     const raw = localStorage.getItem(ORG_KEY)
-    if (!raw) return delay({ active: false } as OrganizerSession, 100)
-    const sess = JSON.parse(raw) as OrganizerSession
+    if (!raw) return delay({ active: false }, 100)
+    const sess = JSON.parse(raw)
     return delay(sess, 100)
   }
 }

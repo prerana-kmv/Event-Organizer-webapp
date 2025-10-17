@@ -1,11 +1,10 @@
 import React from 'react'
-import { Event } from '../types'
 import dayjs from 'dayjs'
 import { MapPin, Clock, Lock } from 'lucide-react'
 import { seatsLeft } from '../utils/time'
 import Badge from './Badge'
 
-export default function EventCard({ event, onRegister, onClick }: { event: Event; onRegister?: () => void; onClick?: () => void }) {
+export default function EventCard({ event, onRegister, onClick }) {
   const start = dayjs(event.startTime).format('MMM D, HH:mm')
   const end = dayjs(event.endTime).format('HH:mm')
   const seats = seatsLeft(event)

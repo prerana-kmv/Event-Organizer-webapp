@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import EventCard from '../components/EventCard'
-import { Event } from '../types'
+
 
 describe('EventCard', () => {
   const mockEvent: Event = {

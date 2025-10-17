@@ -1,8 +1,6 @@
 import React from 'react'
 
-type DrawerProps = { open: boolean; onClose: () => void; children: React.ReactNode }
-
-export default function Drawer({ open, onClose, children }: DrawerProps) {
+export default function Drawer({ open, onClose, children }) {
   if (!open) return null
   return (
     <div className="fixed inset-0 flex items-end sm:items-center justify-center z-50">

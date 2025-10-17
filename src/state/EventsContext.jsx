@@ -1,17 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import { Event } from '../types'
 import { mockApi } from '../services/mockApi'
 
-type EventsContextType = {
-  events: Event[]
-  loading: boolean
-  reload: () => Promise<void>
-}
+const EventsContext = createContext(undefined)
 
-const EventsContext = createContext<EventsContextType | undefined>(undefined)
-
-export const EventsProvider = ({ children }: { children: React.ReactNode }) => {
-  const [events, setEvents] = useState<Event[]>([])
+export const EventsProvider = ({ children }) => {
+  const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
 
   const reload = async () => {

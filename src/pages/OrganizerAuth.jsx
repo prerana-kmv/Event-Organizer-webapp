@@ -3,17 +3,12 @@ import { mockApi } from '../services/mockApi'
 import Button from '../components/Button'
 import { Mail, Lock, User, ArrowLeft } from 'lucide-react'
 
-type Props = {
-  onSuccess: (organizerId: string) => void
-  onBack: () => void
-}
-
-export default function OrganizerAuth({ onSuccess, onBack }: Props) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login')
+export default function OrganizerAuth({ onSuccess, onBack }) {
+  const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
 
   async function handleLogin() {
@@ -56,7 +51,7 @@ export default function OrganizerAuth({ onSuccess, onBack }: Props) {
     setLoading(false)
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e) {
     e.preventDefault()
     if (mode === 'login') {
       handleLogin()

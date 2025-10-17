@@ -13,12 +13,12 @@ import dayjs from 'dayjs'
 
 function Inner() {
   const { events, loading, reload } = useEventsContext()
-  const [tab, setTab] = useState<'ongoing' | 'upcoming'>('ongoing')
+  const [tab, setTab] = useState('ongoing')
   const registerModal = useModal()
-  const [registerEventId, setRegisterEventId] = useState<string | undefined>()
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
+  const [registerEventId, setRegisterEventId] = useState(undefined)
+  const [selectedEventId, setSelectedEventId] = useState(null)
   const [showOrganizerAuth, setShowOrganizerAuth] = useState(false)
-  const [organizerId, setOrganizerId] = useState<string | null>(null)
+  const [organizerId, setOrganizerId] = useState(null)
 
   const now = dayjs()
   const filtered = events.filter((e) => {
@@ -26,12 +26,12 @@ function Inner() {
     return tab === 'ongoing' ? isOngoing(e, now) : isUpcoming(e, now)
   })
 
-  function handleRegister(eventId: string) {
+  function handleRegister(eventId) {
     setRegisterEventId(eventId)
     registerModal.openModal()
   }
 
-  function handleEventClick(eventId: string) {
+  function handleEventClick(eventId) {
     setSelectedEventId(eventId)
   }
 
@@ -39,7 +39,7 @@ function Inner() {
     setShowOrganizerAuth(true)
   }
 
-  function handleAuthSuccess(orgId: string) {
+  function handleAuthSuccess(orgId) {
     setOrganizerId(orgId)
     setShowOrganizerAuth(false)
   }
@@ -64,7 +64,7 @@ function Inner() {
               { key: 'upcoming', label: 'Upcoming' }
             ]}
             active={tab}
-            onChange={(k) => setTab(k as 'ongoing' | 'upcoming')}
+            onChange={(k) => setTab(k)}
           />
         </div>
 
@@ -102,4 +102,3 @@ export default function Dashboard() {
     </EventsProvider>
   )
 }
-

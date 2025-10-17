@@ -1,7 +1,7 @@
 import React from 'react'
 import { Key } from 'lucide-react'
 
-export default function Navbar({ onOpenOrganizer }: { onOpenOrganizer?: () => void }) {
+export default function Navbar({ onOpenOrganizer }) {
   return (
     <div className="fixed top-4 left-1/2 -translate-x-1/2 w-[94%] max-w-6xl glass rounded-xl p-3 flex items-center justify-between">
       <div className="flex items-center gap-4">

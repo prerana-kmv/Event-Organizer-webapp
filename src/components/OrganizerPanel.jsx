@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Event } from '../types'
+
 import { useEventsContext } from '../state/EventsContext'
 import { mockApi } from '../services/mockApi'
 import CreateEventForm from './CreateEventForm'
@@ -10,9 +10,9 @@ import { Pencil, Trash2, Eye } from 'lucide-react'
 
 export default function OrganizerPanel() {
   const { events, reload } = useEventsContext()
-  const [editEvent, setEditEvent] = useState<Event | undefined>()
+  const [editEvent, setEditEvent] = useState(undefined)
   const [editOpen, setEditOpen] = useState(false)
-  const [organizerId, setOrganizerId] = useState<string | null>(null)
+  const [organizerId, setOrganizerId] = useState(null)
 
   useEffect(() => {
     async function loadSession() {
@@ -29,18 +29,18 @@ export default function OrganizerPanel() {
   const drafts = myEvents.filter((e) => e.status === 'draft')
   const published = myEvents.filter((e) => e.status === 'published')
 
-  async function togglePublish(event: Event) {
+  async function togglePublish(event) {
     await mockApi.publishEvent(event.id, event.status === 'draft')
     reload()
   }
 
-  async function deleteEvent(event: Event) {
+  async function deleteEvent(event) {
     if (event.status !== 'draft') return
     await mockApi.deleteEvent(event.id)
     reload()
   }
 
-  function openEdit(event: Event) {
+  function openEdit(event) {
     setEditEvent(event)
     setEditOpen(true)
   }

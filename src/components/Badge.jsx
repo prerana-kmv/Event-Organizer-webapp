@@ -1,8 +1,6 @@
 import React from 'react'
 
-type BadgeProps = { variant: 'success' | 'info' | 'neutral' | 'draft'; children: React.ReactNode }
-
-export default function Badge({ variant, children }: BadgeProps) {
+export default function Badge({ variant, children }) {
   const colors = {
     success: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/20',
     info: 'bg-sky-500/20 text-sky-300 border-sky-400/20',

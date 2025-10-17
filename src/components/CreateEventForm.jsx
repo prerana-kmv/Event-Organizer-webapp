@@ -1,14 +1,10 @@
 import React, { useState } from 'react'
 import { mockApi } from '../services/mockApi'
-import { Event } from '../types'
 import Button from './Button'
 
 export default function CreateEventForm({ 
   organizerId,
   onSuccess 
-}: { 
-  organizerId: string;
-  onSuccess?: () => void 
 }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -21,7 +17,7 @@ export default function CreateEventForm({
 
   async function submit() {
     setLoading(true)
-    const payload: Partial<Event> = {
+    const payload = {
       title,
       description,
       venue,

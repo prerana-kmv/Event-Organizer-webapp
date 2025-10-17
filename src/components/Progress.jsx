@@ -1,8 +1,6 @@
 import React from 'react'
 
-type ProgressProps = { value: number; max: number }
-
-export default function Progress({ value, max }: ProgressProps) {
+export default function Progress({ value, max }) {
   const pct = Math.min(100, Math.max(0, (value / max) * 100))
   return (
     <div className="relative w-full h-2 bg-white/5 rounded-full overflow-hidden">
